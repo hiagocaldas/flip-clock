@@ -1,0 +1,75 @@
+.flip-card {
+  position: relative;
+  perspective: 1000px;
+  width: var(--w, 100px);
+  height: calc(var(--w, 100px) * 1.3);
+}
+
+@media (max-width: 640px) {
+  .flip-card { --w: 60px; }
+}
+@media (min-width: 640px) and (max-width: 1024px) {
+  .flip-card { --w: 80px; }
+}
+
+/* .flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 6px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+  background: linear-gradient(180deg, #333, #111);
+  overflow: hidden;
+} */
+
+.segment {
+  position: absolute;
+  left: 0; right: 0;
+  height: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-family: "Helvetica Neue", Arial, sans-serif; /* mais parecido com o da imagem */
+  background: inherit;
+  color: #fff;
+}
+
+.top {
+  top: 0;
+  border-bottom: 2px solid rgba(255, 0, 0, 0.8); /* divisão mais marcada */
+}
+.bottom {
+  bottom: 0;
+  border-top: 2px solid rgba(255,255,255,0.1);
+}
+
+.digit {
+  font-size: calc(var(--w) * 0.75);
+  line-height: 1;
+  text-shadow: 0 3px 5px rgba(255, 0, 0, 0.6);
+}
+
+/* Efeito flip */
+.flip-upper, .flip-lower {
+  position: absolute;
+  left: 0; right: 0;
+  height: 50%;
+  overflow: hidden;
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+}
+.flip-upper { top: 0; transform-origin: center bottom; }
+.flip-lower { bottom: 0; transform-origin: center top; }
+
+.animate-upper { animation: flipUpper 500ms ease-in forwards; }
+.animate-lower { animation: flipLower 500ms ease-out forwards; }
+
+@keyframes flipUpper {
+  0% { transform: rotateX(0); }
+  100% { transform: rotateX(-90deg); }
+}
+@keyframes flipLower {
+  0% { transform: rotateX(90deg); }
+  100% { transform: rotateX(0deg); }
+}

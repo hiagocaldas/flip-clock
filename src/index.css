@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+/* --- animation + visual for flipcard --- */
+.flip-card {
+    perspective: 1000px;
+    -webkit-perspective: 1000px;
+  }
+  
+  /* background + alignment for static and animated pieces */
+  .flip-card .static-top,
+  .flip-card .static-bottom,
+  .flip-card .flip-top,
+  .flip-card .flip-bottom {
+    background: linear-gradient(180deg, #232323, rgb(255, 0, 0));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    -webkit-font-smoothing: antialiased;
+  }
+  
+  /* subtle separators */
+  .flip-card .static-top,
+  .flip-card .flip-top {
+    border-bottom: 1px solid rgba(235, 11, 11, 0.979);
+  }
+  .flip-card .static-bottom,
+  .flip-card .flip-bottom {
+    border-top: 1px solid rgb(0, 225, 255);
+  }
+  
+  /* 3D setup and backface */
+  .flip-card .flip-top,
+  .flip-card .flip-bottom {
+    transform-style: preserve-3d;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+  }
+  
+  /* top folds down */
+  .flip-top {
+    transform-origin: bottom;
+    animation: topFlip 0.7s ease-in forwards;
+    z-index: 10;
+  }
+  
+  /* bottom unfolds up */
+  .flip-bottom {
+    transform-origin: top;
+    transform: rotateX(90deg);
+    animation: bottomFlip 0.7s ease-out forwards;
+    z-index: 20;
+  }
+  
+  @keyframes topFlip {
+    0% { transform: rotateX(0deg); }
+    100% { transform: rotateX(-90deg); }
+  }
+  
+  @keyframes bottomFlip {
+    0% { transform: rotateX(90deg); }
+    100% { transform: rotateX(0deg); }
+  }
+  
